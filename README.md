@@ -1,9 +1,9 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kasane Teto Ask</title>
+  <title>Cho mình hỏi xíu nha</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,25 +17,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffe6ee;
+      background: #fff0f5;
       padding: 20px;
       overflow: hidden;
     }
 
     .card {
       background: #ffffff;
-      border: 3px solid #ff85a2;
+      border: 3px solid #ff758f;
       border-radius: 24px;
       padding: 28px 24px;
       max-width: 420px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(255, 105, 135, 0.2);
+      box-shadow: 0 12px 30px rgba(255, 117, 143, 0.2);
       position: relative;
       z-index: 2;
     }
 
-    .teto-img {
+    .cute-img {
       width: 210px;
       max-width: 100%;
       height: auto;
@@ -45,8 +45,8 @@
     }
 
     h1 {
-      color: #d6285a;
-      font-size: 1.55rem;
+      color: #c9184a;
+      font-size: 1.5rem;
       margin-bottom: 22px;
       line-height: 1.35;
     }
@@ -71,36 +71,36 @@
     }
 
     #yesBtn {
-      background-color: #ff4d79;
+      background-color: #ff4d6d;
       color: #fff;
     }
 
     #yesBtn:hover {
-      background-color: #e63966;
+      background-color: #e03150;
       transform: scale(1.05);
     }
 
     #noBtn {
       background-color: #f1f3f5;
       color: #495057;
-      position: relative;
     }
 
     .message {
       margin-top: 18px;
       font-size: 1.1rem;
       font-weight: 600;
-      color: #c9184a;
+      color: #a4133c;
       min-height: 28px;
     }
   </style>
 </head>
 <body>
   <div class="card">
+    <!-- Dán link ảnh GIF khác vào src="..." nếu bạn muốn đổi ảnh -->
     <img
-      class="teto-img"
-      src="https://media.tenor.com/0v4-2r7vY8QAAAAC/kasane-teto.gif"
-      alt="Kasane Teto"
+      class="cute-img"
+      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGRsNmZ5b3B6eHR6b3B6eHR6b3B6eHR6b3B6eHR6b3B6eHR6/3o7abKhOpu0NwenH3O/giphy.gif"
+      alt="Ảnh động dễ thương"
     />
     <h1 id="question">Làm người yêu mình nhé?</h1>
 
@@ -119,39 +119,38 @@
     const question = document.getElementById("question");
     const btnGroup = document.getElementById("btnGroup");
 
-    let noCount = 0;
-    const noTexts = [
-      "Không nha",
-      "Chắc chưa?",
-      "Thử nghĩ lại đi mà",
-      "Đừng bấm nút này nữa",
-      "Teto buồn đó nha"
+    let yesCount = 0;
+    const yesTexts = [
+      "Đồng ý",
+      "Thật hả?",
+      "Đừng chạy mà",
+      "Bấm thử đi",
+      "Chốt luôn đi!"
     ];
 
-    function moveNoButton() {
-      noCount++;
-      noBtn.textContent = noTexts[Math.min(noCount, noTexts.length - 1)];
+    function moveYesButton() {
+      yesCount++;
+      yesBtn.textContent = yesTexts[Math.min(yesCount, yesTexts.length - 1)];
 
       const maxX = Math.max(80, window.innerWidth - 140);
       const maxY = Math.max(80, window.innerHeight - 100);
       const randomX = Math.floor(Math.random() * maxX);
       const randomY = Math.floor(Math.random() * maxY);
 
-      noBtn.style.position = "fixed";
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
+      yesBtn.style.position = "fixed";
+      yesBtn.style.left = randomX + "px";
+      yesBtn.style.top = randomY + "px";
     }
 
-    noBtn.addEventListener("mouseenter", moveNoButton);
-    noBtn.addEventListener("touchstart", (e) => {
+    yesBtn.addEventListener("mouseenter", moveYesButton);
+    yesBtn.addEventListener("touchstart", (e) => {
       e.preventDefault();
-      moveNoButton();
+      moveYesButton();
     });
-    noBtn.addEventListener("click", moveNoButton);
 
-    yesBtn.addEventListener("click", () => {
-      question.textContent = "Yayyy! Chốt đơn rồi nha!";
-      msg.textContent = "Cảm ơn nhiều lắm luôn!";
+    noBtn.addEventListener("click", () => {
+      question.textContent = "Hả? Không luôn hả :(";
+      msg.textContent = "Buồn nhẹ một xíu nha!";
       btnGroup.style.display = "none";
     });
   </script>
